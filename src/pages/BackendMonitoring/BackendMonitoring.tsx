@@ -8,12 +8,13 @@ import PolicyListTable from '../../components/PolicyList/PolicyListTable';
 import { policies } from '../../data/mockData';
 import styles from './BackendMonitoring.module.scss';
 
-type ViewMode = 'list' | 'cards' | 'table';
+type ViewMode = 'list' | 'cards' | 'table-zebra' | 'table-cards';
 
 const VIEW_LABELS: Record<ViewMode, string> = {
   list: 'List',
   cards: 'Cards',
-  table: 'Table',
+  'table-zebra': 'Table A',
+  'table-cards': 'Table B',
 };
 
 export default function BackendMonitoring() {
@@ -29,7 +30,7 @@ export default function BackendMonitoring() {
           <div className={styles.toolbar}>
             <SearchBar value={searchQuery} onChange={setSearchQuery} />
             <div className={styles.viewToggle}>
-              {(['list', 'cards', 'table'] as ViewMode[]).map((mode) => (
+              {(['list', 'cards', 'table-zebra', 'table-cards'] as ViewMode[]).map((mode) => (
                 <button
                   key={mode}
                   className={`${styles.viewBtn} ${viewMode === mode ? styles.viewBtnActive : ''}`}
@@ -47,8 +48,11 @@ export default function BackendMonitoring() {
           {viewMode === 'cards' && (
             <PolicyListCards policies={policies} searchQuery={searchQuery} />
           )}
-          {viewMode === 'table' && (
-            <PolicyListTable policies={policies} searchQuery={searchQuery} />
+          {viewMode === 'table-zebra' && (
+            <PolicyListTable policies={policies} searchQuery={searchQuery} variant="zebra" />
+          )}
+          {viewMode === 'table-cards' && (
+            <PolicyListTable policies={policies} searchQuery={searchQuery} variant="cards" />
           )}
         </div>
       </main>

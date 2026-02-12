@@ -11,6 +11,7 @@
   overflow: hidden;
 }
 
+/* Policy header */
 .groupHeader {
   display: flex;
   align-items: center;
@@ -58,58 +59,7 @@
   letter-spacing: 0.14px;
 }
 
-/* Single table per policy */
-.table {
-  width: 100%;
-  border-collapse: collapse;
-
-  th,
-  td {
-    padding: 8px 20px;
-    text-align: left;
-    font-size: 13px;
-    letter-spacing: 0.25px;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  th {
-    font-weight: 500;
-    color: var(--text-muted);
-    font-size: 12px;
-    background-color: rgba(253, 253, 253, 0.02);
-    user-select: none;
-    white-space: nowrap;
-  }
-
-  td {
-    font-weight: 400;
-    color: var(--text-secondary);
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-}
-
-.thStatus {
-  width: 90px;
-}
-
-/* Server group row inside table */
-.serverRow {
-  td {
-    padding: 6px 20px;
-    background-color: rgba(113, 155, 238, 0.05);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-}
-
-.serverCell {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
+/* Shared */
 .serverName {
   font-size: 13px;
   font-weight: 500;
@@ -123,15 +73,6 @@
   background-color: rgba(253, 253, 253, 0.06);
   padding: 1px 6px;
   border-radius: 8px;
-}
-
-/* Address rows */
-.addressRow {
-  transition: background-color 0.1s;
-
-  &:hover {
-    background-color: var(--bg-hover);
-  }
 }
 
 .tdStatus {
@@ -148,6 +89,132 @@
 
 .tdTime {
   color: var(--text-muted) !important;
+  font-size: 13px;
+}
+
+/* ========================
+   VARIANT A: Zebra / striped
+   ======================== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  td {
+    padding: 8px 20px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.25px;
+    color: var(--text-secondary);
+  }
+}
+
+/* Server row — dark band */
+.zebraServerRow td {
+  padding: 10px 20px;
+  background-color: rgba(253, 253, 253, 0.05);
+  border-bottom: 1px solid var(--border-medium);
+  border-top: 1px solid var(--border-medium);
+}
+
+.serverCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Address rows — lighter, indented */
+.zebraAddressRow {
+  td {
+    padding-left: 40px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  &:nth-child(even) td {
+    background-color: rgba(253, 253, 253, 0.015);
+  }
+
+  &:hover td {
+    background-color: var(--bg-hover);
+  }
+
+  &:last-child td {
+    border-bottom: none;
+  }
+}
+
+/* ========================
+   VARIANT B: Cards inside
+   ======================== */
+.cardsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.serverCard {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  border-left: 3px solid transparent;
+
+  &[data-status='ok'] {
+    border-left-color: #36AC50;
+  }
+
+  &[data-status='error'] {
+    border-left-color: #E34646;
+  }
+
+  &[data-status='warning'] {
+    border-left-color: #DC9B1C;
+  }
+}
+
+.serverCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: rgba(253, 253, 253, 0.03);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.addressesInCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardAddressRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.1s;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+}
+
+.cardIp {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-secondary);
+  letter-spacing: 0.25px;
+}
+
+.cardPort {
+  width: 60px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  letter-spacing: 0.25px;
 }
 
 .empty {

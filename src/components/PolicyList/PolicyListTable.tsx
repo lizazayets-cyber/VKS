@@ -6,6 +6,7 @@ import styles from './PolicyListTable.module.scss';
 interface PolicyListTableProps {
   policies: Policy[];
   searchQuery: string;
+  variant: 'zebra' | 'cards';
 }
 
 const STATUS_COLORS: Record<AddressStatus, string> = {
@@ -33,7 +34,7 @@ function getPolicyStatus(servers: { addresses: { status: AddressStatus }[] }[]):
   return 'ok';
 }
 
-export default function PolicyListTable({ policies, searchQuery }: PolicyListTableProps) {
+export default function PolicyListTable({ policies, searchQuery, variant }: PolicyListTableProps) {
   const [collapsedPolicies, setCollapsedPolicies] = useState<Set<string>>(new Set());
 
   const togglePolicy = (id: string) => {
@@ -118,23 +119,15 @@ export default function PolicyListTable({ policies, searchQuery }: PolicyListTab
               </span>
             </button>
 
-            {!isCollapsed && (
+            {!isCollapsed && variant === 'zebra' && (
               <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th className={styles.thStatus}>Status</th>
-                    <th>IP Address</th>
-                    <th>Port</th>
-                    <th>Last Check</th>
-                  </tr>
-                </thead>
                 <tbody>
                   {policy.servers.map((server) => {
                     const serverStatus = getServerStatus(server.addresses);
 
                     return (
                       <Fragment key={server.name}>
-                        <tr className={styles.serverRow}>
+                        <tr className={styles.zebraServerRow}>
                           <td colSpan={4}>
                             <span className={styles.serverCell}>
                               <IconStatusDot color={STATUS_COLORS[serverStatus]} size={8} />
@@ -146,7 +139,7 @@ export default function PolicyListTable({ policies, searchQuery }: PolicyListTab
                           </td>
                         </tr>
                         {server.addresses.map((addr, idx) => (
-                          <tr key={idx} className={styles.addressRow}>
+                          <tr key={idx} className={styles.zebraAddressRow}>
                             <td>
                               <span className={styles.tdStatus}>
                                 <IconStatusDot color={STATUS_COLORS[addr.status]} size={8} />
@@ -163,6 +156,37 @@ export default function PolicyListTable({ policies, searchQuery }: PolicyListTab
                   })}
                 </tbody>
               </table>
+            )}
+
+            {!isCollapsed && variant === 'cards' && (
+              <div className={styles.cardsWrap}>
+                {policy.servers.map((server) => {
+                  const serverStatus = getServerStatus(server.addresses);
+
+                  return (
+                    <div key={server.name} className={styles.serverCard} data-status={serverStatus}>
+                      <div className={styles.serverCardHeader}>
+                        <IconStatusDot color={STATUS_COLORS[serverStatus]} size={8} />
+                        <span className={styles.serverName}>{server.name}</span>
+                        <span className={styles.serverCount}>{server.addresses.length}</span>
+                      </div>
+                      <div className={styles.addressesInCard}>
+                        {server.addresses.map((addr, idx) => (
+                          <div key={idx} className={styles.cardAddressRow}>
+                            <span className={styles.tdStatus}>
+                              <IconStatusDot color={STATUS_COLORS[addr.status]} size={8} />
+                              <span className={styles.statusLabel}>{STATUS_LABELS[addr.status]}</span>
+                            </span>
+                            <span className={styles.cardIp}>{addr.ip}</span>
+                            <span className={styles.cardPort}>{addr.port}</span>
+                            <span className={styles.tdTime}>{addr.lastCheck}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             )}
           </div>
         );
