@@ -1,0 +1,110 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.policyCard {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.policyCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.policyName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-white);
+  letter-spacing: 0.1px;
+}
+
+.serversGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.serverCard {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.serverCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.serverName {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--accent-blue);
+  letter-spacing: 0.25px;
+}
+
+.addressList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.addressPill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: var(--bg-secondary);
+  border-left: 3px solid transparent;
+
+  &[data-status='ok'] {
+    border-left-color: #36AC50;
+  }
+
+  &[data-status='error'] {
+    border-left-color: #E34646;
+  }
+
+  &[data-status='warning'] {
+    border-left-color: #DC9B1C;
+  }
+}
+
+.addressText {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.25px;
+}
+
+.addressTime {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.25px;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+  letter-spacing: 0.25px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}

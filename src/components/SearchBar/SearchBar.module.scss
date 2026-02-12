@@ -1,0 +1,43 @@
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-medium);
+  border-radius: 6px;
+  width: 204px;
+  margin-bottom: 16px;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  display: flex;
+}
+
+.input {
+  flex: 1;
+  font-size: 14px;
+  letter-spacing: 0.25px;
+  color: var(--text-primary);
+  line-height: 18px;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+.shortcut {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 7px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  line-height: 1;
+}

@@ -1,0 +1,150 @@
+.container {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Status dot */
+.statusDot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+/* Policy accordion */
+.policy {
+  border-bottom: 1px solid var(--border-subtle);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.policyHeader {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 24px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color 0.15s;
+  width: 100%;
+
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+}
+
+.policyName {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  line-height: 20px;
+  color: var(--text-white);
+  text-align: left;
+}
+
+.toggleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+
+  &Collapsed {
+    transform: rotate(180deg);
+  }
+}
+
+.policyContent {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Server group */
+.server {
+  display: flex;
+  flex-direction: column;
+}
+
+.serverHeader {
+  display: flex;
+  align-items: center;
+  padding: 20px 16px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color 0.15s;
+  width: 100%;
+
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+}
+
+.serverName {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.25px;
+  line-height: 18px;
+  color: var(--accent-blue);
+  text-align: left;
+}
+
+.serverToggle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+
+  &Collapsed {
+    transform: rotate(180deg);
+  }
+}
+
+/* Address rows */
+.addressRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 16px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.addressIp {
+  width: 439px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.25px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.addressTime {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.25px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+/* Empty state */
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+  letter-spacing: 0.25px;
+}

@@ -1,0 +1,75 @@
+:root {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: rgba(253, 253, 253, 0.02);
+  --bg-active: rgba(253, 253, 253, 0.08);
+  --bg-hover: rgba(253, 253, 253, 0.04);
+
+  --border-subtle: rgba(253, 253, 253, 0.06);
+  --border-medium: rgba(253, 253, 253, 0.08);
+  --border-strong: rgba(253, 253, 253, 0.12);
+
+  --text-primary: rgba(253, 253, 253, 0.9);
+  --text-secondary: rgba(253, 253, 253, 0.65);
+  --text-tertiary: rgba(253, 253, 253, 0.55);
+  --text-muted: rgba(253, 253, 253, 0.5);
+  --text-white: #fdfdfd;
+
+  --accent-blue: #719bee;
+  --accent-green: #4caf50;
+
+  --font-family: 'Roboto', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+
+input {
+  border: none;
+  background: none;
+  outline: none;
+  color: inherit;
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(253, 253, 253, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(253, 253, 253, 0.25);
+}
