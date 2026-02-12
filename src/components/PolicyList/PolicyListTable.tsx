@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, Fragment } from 'react';
 import type { Policy, AddressStatus } from '../../types';
 import { IconStatusDot, IconChevronDown } from '../Icons/Icons';
 import styles from './PolicyListTable.module.scss';
@@ -33,12 +33,7 @@ function getPolicyStatus(servers: { addresses: { status: AddressStatus }[] }[]):
   return 'ok';
 }
 
-type SortField = 'status' | 'server' | 'address' | 'port' | 'lastCheck';
-type SortDir = 'asc' | 'desc';
-
 export default function PolicyListTable({ policies, searchQuery }: PolicyListTableProps) {
-  const [sortField, setSortField] = useState<SortField>('server');
-  const [sortDir, setSortDir] = useState<SortDir>('asc');
   const [collapsedPolicies, setCollapsedPolicies] = useState<Set<string>>(new Set());
 
   const togglePolicy = (id: string) => {
@@ -51,15 +46,6 @@ export default function PolicyListTable({ policies, searchQuery }: PolicyListTab
       }
       return next;
     });
-  };
-
-  const handleSort = (field: SortField) => {
-    if (sortField === field) {
-      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
-    } else {
-      setSortField(field);
-      setSortDir('asc');
-    }
   };
 
   const query = searchQuery.toLowerCase().trim();
@@ -105,51 +91,12 @@ export default function PolicyListTable({ policies, searchQuery }: PolicyListTab
     );
   }
 
-  type FlatRow = {
-    server: string;
-    ip: string;
-    port: string;
-    lastCheck: string;
-    status: AddressStatus;
-  };
-
   return (
     <div className={styles.container}>
       {filteredPolicies.map((policy) => {
         const isCollapsed = collapsedPolicies.has(policy.id);
         const policyStatus = getPolicyStatus(policy.servers);
-
-        const rows: FlatRow[] = policy.servers.flatMap((server) =>
-          server.addresses.map((addr) => ({
-            server: server.name,
-            ip: addr.ip,
-            port: addr.port,
-            lastCheck: addr.lastCheck,
-            status: addr.status,
-          }))
-        );
-
-        const sortedRows = [...rows].sort((a, b) => {
-          let cmp = 0;
-          switch (sortField) {
-            case 'status':
-              cmp = a.status.localeCompare(b.status);
-              break;
-            case 'server':
-              cmp = a.server.localeCompare(b.server);
-              break;
-            case 'address':
-              cmp = a.ip.localeCompare(b.ip);
-              break;
-            case 'port':
-              cmp = a.port.localeCompare(b.port);
-              break;
-            case 'lastCheck':
-              cmp = a.lastCheck.localeCompare(b.lastCheck);
-              break;
-          }
-          return sortDir === 'asc' ? cmp : -cmp;
-        });
+        const totalAddresses = policy.servers.reduce((sum, s) => sum + s.addresses.length, 0);
 
         return (
           <div key={policy.id} className={styles.policyGroup}>
@@ -166,43 +113,54 @@ export default function PolicyListTable({ policies, searchQuery }: PolicyListTab
                 <IconStatusDot color={STATUS_COLORS[policyStatus]} size={8} />
               </span>
               <span className={styles.groupName}>{policy.name}</span>
-              <span className={styles.groupCount}>{rows.length} addresses</span>
+              <span className={styles.groupCount}>
+                {policy.servers.length} servers / {totalAddresses} addresses
+              </span>
             </button>
 
             {!isCollapsed && (
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    <th className={styles.thStatus} onClick={() => handleSort('status')}>
-                      Status {sortField === 'status' && (sortDir === 'asc' ? '\u2191' : '\u2193')}
-                    </th>
-                    <th onClick={() => handleSort('server')}>
-                      Server {sortField === 'server' && (sortDir === 'asc' ? '\u2191' : '\u2193')}
-                    </th>
-                    <th onClick={() => handleSort('address')}>
-                      Address {sortField === 'address' && (sortDir === 'asc' ? '\u2191' : '\u2193')}
-                    </th>
-                    <th onClick={() => handleSort('port')}>
-                      Port {sortField === 'port' && (sortDir === 'asc' ? '\u2191' : '\u2193')}
-                    </th>
-                    <th onClick={() => handleSort('lastCheck')}>
-                      Last Check {sortField === 'lastCheck' && (sortDir === 'asc' ? '\u2191' : '\u2193')}
-                    </th>
+                    <th className={styles.thStatus}>Status</th>
+                    <th>IP Address</th>
+                    <th>Port</th>
+                    <th>Last Check</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {sortedRows.map((row, idx) => (
-                    <tr key={idx}>
-                      <td className={styles.tdStatus}>
-                        <IconStatusDot color={STATUS_COLORS[row.status]} size={8} />
-                        <span className={styles.statusLabel}>{STATUS_LABELS[row.status]}</span>
-                      </td>
-                      <td className={styles.tdServer}>{row.server}</td>
-                      <td>{row.ip}</td>
-                      <td>{row.port}</td>
-                      <td className={styles.tdTime}>{row.lastCheck}</td>
-                    </tr>
-                  ))}
+                  {policy.servers.map((server) => {
+                    const serverStatus = getServerStatus(server.addresses);
+
+                    return (
+                      <Fragment key={server.name}>
+                        <tr className={styles.serverRow}>
+                          <td colSpan={4}>
+                            <span className={styles.serverCell}>
+                              <IconStatusDot color={STATUS_COLORS[serverStatus]} size={8} />
+                              <span className={styles.serverName}>{server.name}</span>
+                              <span className={styles.serverCount}>
+                                {server.addresses.length}
+                              </span>
+                            </span>
+                          </td>
+                        </tr>
+                        {server.addresses.map((addr, idx) => (
+                          <tr key={idx} className={styles.addressRow}>
+                            <td>
+                              <span className={styles.tdStatus}>
+                                <IconStatusDot color={STATUS_COLORS[addr.status]} size={8} />
+                                <span className={styles.statusLabel}>{STATUS_LABELS[addr.status]}</span>
+                              </span>
+                            </td>
+                            <td>{addr.ip}</td>
+                            <td>{addr.port}</td>
+                            <td className={styles.tdTime}>{addr.lastCheck}</td>
+                          </tr>
+                        ))}
+                      </Fragment>
+                    );
+                  })}
                 </tbody>
               </table>
             )}
