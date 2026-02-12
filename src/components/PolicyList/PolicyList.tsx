@@ -118,10 +118,6 @@ export default function PolicyList({ policies, searchQuery }: PolicyListProps) {
               className={styles.policyHeader}
               onClick={() => togglePolicy(policy.id)}
             >
-              <span className={styles.statusDot}>
-                <IconStatusDot color={STATUS_COLORS[policyStatus]} size={8} />
-              </span>
-              <span className={styles.policyName}>{policy.name}</span>
               <span
                 className={`${styles.toggleIcon} ${
                   !isPolicyExpanded ? styles.toggleIconCollapsed : ''
@@ -129,6 +125,10 @@ export default function PolicyList({ policies, searchQuery }: PolicyListProps) {
               >
                 <IconChevronUp />
               </span>
+              <span className={styles.statusDot}>
+                <IconStatusDot color={STATUS_COLORS[policyStatus]} size={8} />
+              </span>
+              <span className={styles.policyName}>{policy.name}</span>
             </button>
 
             {isPolicyExpanded && (
