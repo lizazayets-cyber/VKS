@@ -273,6 +273,29 @@
   padding: 8px 16px;
 }
 
+.dotsBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 .controlBtnEnd {
   composes: controlBtn;
   background: #e06141;
@@ -660,5 +683,208 @@
   svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+// ── Dots Menu ──
+.dotsWrapper {
+  position: relative;
+}
+
+@keyframes menuSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dotsMenu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a2a2a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 220px;
+  z-index: 50;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+  animation: menuSlideUp 0.15s ease-out;
+}
+
+.dotsMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+.menuOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+// ── Call Settings (inside sidebar) ──
+.csSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csSectionLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.25px;
+  padding: 12px 0;
+}
+
+.csDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+// ── Radio Buttons ──
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.radioOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.radioCircle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s;
+}
+
+.radioActive {
+  border-color: #52c16a;
+}
+
+.radioDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52c16a;
+}
+
+.radioText {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.1px;
+}
+
+// ── Toggle Rows ──
+.csToggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.csToggleText {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.25px;
+  flex: 1;
+}
+
+.csHint {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.25px;
+  line-height: 18px;
+}
+
+.csToggleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px 0;
+}
+
+.csDisabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+// ── Toggle Switch ──
+.toggle {
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.toggleOn {
+  background: #52c16a;
+}
+
+.toggleDisabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+
+  .toggleOn & {
+    transform: translateX(14px);
   }
 }

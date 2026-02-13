@@ -221,6 +221,34 @@ function IconDots() {
   );
 }
 
+function IconSettings() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function IconBackground() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M2 16l5-5 4 4 3-3 8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="8.5" cy="8.5" r="2" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function IconInfo() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 16v-4M12 8h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function IconCopy() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -298,7 +326,6 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
 function getColCount(total: number): number {
   if (total <= 4) return 2;
   if (total <= 9) return 3;
-  if (total <= 16) return 4;
   return 5;
 }
 
@@ -318,6 +345,12 @@ export default function VideoConference() {
   const [notificationKey, setNotificationKey] = useState(0);
   const [showSidebar, setShowSidebar] = useState(false);
   const [waitingExpanded, setWaitingExpanded] = useState(true);
+  const [showDotsMenu, setShowDotsMenu] = useState(false);
+  const [showCallSettings, setShowCallSettings] = useState(false);
+  const [accessMode, setAccessMode] = useState<'all' | 'guests_permission' | 'all_permission'>('all_permission');
+  const [moderatorsCanApprove, setModeratorsCanApprove] = useState(true);
+  const [soundSignalEnabled, setSoundSignalEnabled] = useState(true);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
   // Show notification after 2 seconds
   useEffect(() => {
@@ -479,6 +512,27 @@ export default function VideoConference() {
             <button className={s.controlBtnIcon}><IconScreenShare /></button>
             <button className={s.controlBtnIcon}><IconRaiseHand /></button>
             <button className={s.controlBtnIcon}><IconRecord /></button>
+            <div className={s.dotsWrapper}>
+              <button className={s.dotsBtn} onClick={() => setShowDotsMenu(!showDotsMenu)}>
+                <IconDots />
+              </button>
+              {showDotsMenu && (
+                <div className={s.dotsMenu}>
+                  <button className={s.dotsMenuItem} onClick={() => { setShowCallSettings(true); setShowSidebar(false); setShowDotsMenu(false); }}>
+                    <IconSettings />
+                    <span>Настройки звонка</span>
+                  </button>
+                  <button className={s.dotsMenuItem}>
+                    <IconBackground />
+                    <span>Выбор фона</span>
+                  </button>
+                  <button className={s.dotsMenuItem}>
+                    <IconInfo />
+                    <span>Информация о звонке</span>
+                  </button>
+                </div>
+              )}
+            </div>
             <button className={s.controlBtnEnd}><IconEndCall /></button>
           </div>
 
@@ -489,7 +543,7 @@ export default function VideoConference() {
               <IconChat />
               <span className={s.badge} />
             </button>
-            <button className={s.rightBtnWithText} onClick={() => setShowSidebar(!showSidebar)}>
+            <button className={s.rightBtnWithText} onClick={() => { setShowSidebar(!showSidebar); setShowCallSettings(false); }}>
               <IconParticipants />
               <span className={s.badgeText}>{totalMembers}</span>
             </button>
@@ -497,7 +551,104 @@ export default function VideoConference() {
         </div>
       </div>
 
-      {/* Sidebar Panel */}
+      {/* Dots menu overlay */}
+      {showDotsMenu && (
+        <div className={s.menuOverlay} onClick={() => setShowDotsMenu(false)} />
+      )}
+
+      {/* Call Settings Sidebar */}
+      {showCallSettings && (
+        <div className={s.sidebar}>
+          <div className={s.sidebarHeader}>
+            <span className={s.sidebarTitle}>Настройки звонка</span>
+            <button className={s.sidebarClose} onClick={() => setShowCallSettings(false)}>
+              &times;
+            </button>
+          </div>
+
+          <div className={s.sidebarContent}>
+            {/* Section 1: Access mode */}
+            <div className={s.csSection}>
+              <div className={s.csSectionLabel}>Подключение к звонку доступно:</div>
+              <div className={s.radioGroup}>
+                <label className={s.radioOption} onClick={() => setAccessMode('all')}>
+                  <span className={`${s.radioCircle} ${accessMode === 'all' ? s.radioActive : ''}`}>
+                    {accessMode === 'all' && <span className={s.radioDot} />}
+                  </span>
+                  <span className={s.radioText}>Всем</span>
+                </label>
+                <label className={s.radioOption} onClick={() => setAccessMode('guests_permission')}>
+                  <span className={`${s.radioCircle} ${accessMode === 'guests_permission' ? s.radioActive : ''}`}>
+                    {accessMode === 'guests_permission' && <span className={s.radioDot} />}
+                  </span>
+                  <span className={s.radioText}>Гостям с разрешения</span>
+                </label>
+                <label className={s.radioOption} onClick={() => setAccessMode('all_permission')}>
+                  <span className={`${s.radioCircle} ${accessMode === 'all_permission' ? s.radioActive : ''}`}>
+                    {accessMode === 'all_permission' && <span className={s.radioDot} />}
+                  </span>
+                  <span className={s.radioText}>Всем с разрешения</span>
+                </label>
+              </div>
+            </div>
+
+            <div className={s.csDivider} />
+
+            {/* Section 2: Who approves */}
+            <div className={`${s.csSection} ${accessMode === 'all' ? s.csDisabled : ''}`}>
+              <div className={s.csSectionLabel}>Подключение разрешают:</div>
+              <div className={s.csToggleRow}>
+                <span className={s.csToggleText}>Модераторы и пользователи приложения</span>
+                <button
+                  className={`${s.toggle} ${moderatorsCanApprove && accessMode !== 'all' ? s.toggleOn : ''} ${accessMode === 'all' ? s.toggleDisabled : ''}`}
+                  onClick={() => accessMode !== 'all' && setModeratorsCanApprove(!moderatorsCanApprove)}
+                  disabled={accessMode === 'all'}
+                >
+                  <span className={s.toggleThumb} />
+                </button>
+              </div>
+              <span className={s.csHint}>При отключении функции — только модераторы</span>
+            </div>
+
+            <div className={s.csDivider} />
+
+            {/* Section 3: Sound & notifications */}
+            <div className={s.csSection}>
+              <div className={s.csSectionLabel}>Звук и уведомление о запросах на подключение</div>
+
+              <div className={`${s.csToggleBlock} ${accessMode === 'all' ? s.csDisabled : ''}`}>
+                <div className={s.csToggleRow}>
+                  <span className={s.csToggleText}>Звуковой сигнал</span>
+                  <button
+                    className={`${s.toggle} ${soundSignalEnabled && accessMode !== 'all' ? s.toggleOn : ''} ${accessMode === 'all' ? s.toggleDisabled : ''}`}
+                    onClick={() => accessMode !== 'all' && setSoundSignalEnabled(!soundSignalEnabled)}
+                    disabled={accessMode === 'all'}
+                  >
+                    <span className={s.toggleThumb} />
+                  </button>
+                </div>
+                <span className={s.csHint}>Звуковой сигнал о пользователях, ожидающих разрешения на подключение</span>
+              </div>
+
+              <div className={`${s.csToggleBlock} ${accessMode === 'all' ? s.csDisabled : ''}`}>
+                <div className={s.csToggleRow}>
+                  <span className={s.csToggleText}>Уведомления</span>
+                  <button
+                    className={`${s.toggle} ${notificationsEnabled && accessMode !== 'all' ? s.toggleOn : ''} ${accessMode === 'all' ? s.toggleDisabled : ''}`}
+                    onClick={() => accessMode !== 'all' && setNotificationsEnabled(!notificationsEnabled)}
+                    disabled={accessMode === 'all'}
+                  >
+                    <span className={s.toggleThumb} />
+                  </button>
+                </div>
+                <span className={s.csHint}>Уведомление о пользователях, ожидающих разрешения на подключение</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Participants Sidebar */}
       {showSidebar && (
         <div className={s.sidebar}>
           <div className={s.sidebarHeader}>
