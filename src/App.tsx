@@ -1,7 +1,7 @@
-import BackendMonitoring from './pages/BackendMonitoring/BackendMonitoring';
+import VideoConference from './pages/VideoConference/VideoConference';
 
 function App() {
-  return <BackendMonitoring />;
+  return <VideoConference />;
 }
 
 export default App;
